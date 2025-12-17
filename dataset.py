@@ -14,7 +14,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 
 from utils import set_seed
 
-DATATASET_ROOT = "/home/xzhao/workspace/self-ensemble/datasets"
+DATATASET_ROOT = "/net/tokyo100-10g/data/str01_01/y-guo/datasets"
 
 
 def string_to_id(s):
@@ -255,7 +255,7 @@ class MyriadLamaDataset(ParaPharaseDataset):
     
     @property
     def instruction(self):
-        return "Predict the [MASK] in the sentence in one word."
+        return "Based on the context, predict the [MASK] in the sentence in one word. Do NOT use [MASK] in your answer."
     
     def load_dataset(self):
         if os.path.exists(self.dataset_path):
